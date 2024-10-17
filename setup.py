@@ -1195,7 +1195,7 @@ entry_points = {
 
 
 setup(
-    name=PACKAGE_NAME,
+    name="intel-extension-for-pytorch",
     version=ipex_build_version,
     description="Intel® Extension for PyTorch*",
     long_description=long_description,
