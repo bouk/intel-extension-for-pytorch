@@ -170,30 +170,3 @@ CHECK_SSE(CXX "AVX2" " ;-mavx2 -mfma -mf16c;/arch:AVX2")
 # https://gcc.gnu.org/onlinedocs/gcc-11.2.0/gcc/x86-Options.html#x86-Options
 CHECK_SSE(C "AVX2_VNNI" " ;-mavx2 -mavxvnni -mfma -mf16c;/arch:AVX2")
 CHECK_SSE(CXX "AVX2_VNNI" " ;-mavx2 -mavxvnni -mfma -mf16c;/arch:AVX2")
-
-CHECK_SSE(C "AVX512" " ;-mavx512f -mavx512dq -mavx512vl -mavx512bw -mfma;/arch:AVX512")
-CHECK_SSE(CXX "AVX512" " ;-mavx512f -mavx512dq -mavx512vl -mavx512bw -mfma;/arch:AVX512")
-
-# gcc version 9.2 can support this avx512_vnni.
-# https://gcc.gnu.org/onlinedocs/gcc-9.2.0/gcc/x86-Options.html#x86-Options
-CHECK_SSE(C "AVX512_VNNI" " ;-mavx512f -mavx512dq -mavx512vl -mavx512bw -mavx512vnni -mfma;/arch:AVX512")
-CHECK_SSE(CXX "AVX512_VNNI" " ;-mavx512f -mavx512dq -mavx512vl -mavx512bw -mavx512vnni -mfma;/arch:AVX512")
-
-# gcc start to support avx512bf16 from version 10.3
-# https://gcc.gnu.org/onlinedocs/gcc-10.3.0/gcc/x86-Options.html#x86-Options
-CHECK_SSE(C "AVX512_BF16" " ;-mavx512f -mavx512dq -mavx512vl -mavx512bw -mavx512bf16 -mfma;/arch:AVX512")
-CHECK_SSE(CXX "AVX512_BF16" " ;-mavx512f -mavx512dq -mavx512vl -mavx512bw -mavx512bf16 -mfma;/arch:AVX512")
-
-# gcc start to support amx from version 11.2
-# https://gcc.gnu.org/onlinedocs/gcc-11.2.0/gcc/x86-Options.html#x86-Options
-CHECK_SSE(C "AMX" " ;-mavx512f -mavx512dq -mavx512vl -mavx512bw -mavx512bf16 -mfma\
- -mamx-tile -mamx-int8 -mamx-bf16;/arch:AVX512")
-CHECK_SSE(CXX "AMX" " ;-mavx512f -mavx512dq -mavx512vl -mavx512bw -mavx512bf16 -mfma\
- -mamx-tile -mamx-int8 -mamx-bf16;/arch:AVX512")
-
-# gcc starts to support avx512fp16 from version 12.1
-# https://gcc.gnu.org/onlinedocs/gcc-12.1.0/gcc/x86-Options.html#x86-Options
-CHECK_SSE(C "AVX512_FP16" " ;-mavx512f -mavx512dq -mavx512vl -mavx512bw -mavx512bf16 -mfma\
- -mamx-tile -mamx-int8 -mamx-bf16 -mavx512fp16;/arch:AVX512")
-CHECK_SSE(CXX "AVX512_FP16" " ;-mavx512f -mavx512dq -mavx512vl -mavx512bw -mavx512bf16 -mfma\
- -mamx-tile -mamx-int8 -mamx-bf16 -mavx512fp16;/arch:AVX512")
