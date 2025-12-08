@@ -207,8 +207,6 @@ else
         DIR_GCC=$(which gcc)
         if [ ! -z ${CONDA_PREFIX} ] && [[ ${DIR_GCC} =~ ${CONDA_PREFIX} ]]; then
             GCC_CONDA=2
-        else
-            GCC_CONDA=1
         fi
     fi
 fi
@@ -295,7 +293,6 @@ python -m pip install --force-reinstall dist/*.whl
 cd ..
 #  Torch-CCL
 if [ $((${MODE} & 0x01)) -ne 0 ]; then
-    conda install -y gcc==11.4 gxx==11.4 -c conda-forge
     cd torch-ccl
     python setup.py clean
     python setup.py bdist_wheel 2>&1 | tee build.log
