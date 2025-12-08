@@ -42,5 +42,5 @@ COPY . ./intel-extension-for-pytorch
 RUN cp ./intel-extension-for-pytorch/scripts/compile_bundle.sh ./ && \
     sed -i "s/VER_IPEX=.*/VER_IPEX=/" compile_bundle.sh
 # Build wheels
-RUN CC=gcc CXX=g++ bash compile_bundle.sh && \
+RUN CC=gcc CXX=g++ bash compile_bundle.sh 4 && \
     mkdir -p /out && cp -r intel-extension-for-pytorch/dist/* /out/
